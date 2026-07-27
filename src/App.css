@@ -16,6 +16,12 @@ body {
   color: #333;
 }
 
+@media (max-width: 480px) {
+  .todo-form {
+    flex-direction: column;
+  }
+}
+
 .todo-form {
   display: flex;
   gap: 10px;
@@ -34,6 +40,12 @@ body {
   border-color: #333;
 }
 
+@media (max-width: 480px) {
+  .add-button {
+    width: 120px;
+    margin: 0 auto;
+  }
+}
 .add-button {
   padding: 12px 20px;
   border: none;
@@ -101,10 +113,12 @@ body {
 
 .todo-app {
   width: 400px;
+  max-width: calc(100% - 40px);
   margin: 60px auto;
   padding: 30px;
   background: white;
   border-radius: 16px;
+  box-sizing: border-box;
 }
 
 .todo-count {
@@ -127,6 +141,6 @@ body {
   background: #eee;
 }
 
-filter-buttons button:hover {
+.filter-buttons button:hover {
   background: #ddd;
 }
