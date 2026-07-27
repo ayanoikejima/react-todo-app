@@ -959,14 +959,14 @@ const displayTodos = [...activeTodos, ...completedTodos];
 ↓
 const displayTodos = todos.filter((todo) => {
 if (filter === "active") {
-return !todo.completed;
+return todo.completed === false;
 }
+
 if (filter === "completed") {
-return todo.completed;
+return todo.completed === true;
 }
 
-    return true;
-
+return true;
 });
 
 💠コードの意味
@@ -977,18 +977,28 @@ const displayTodos = todos.filter((todo) => {
     return !todo.completed;
     }
 
-・!todo.completed　の　[！は反対の意味]なので、trueです。
-Not演算子を使わない場合は、
-return todo.completed === false;　と書く。
+・filter が ["active"]なら
+if (filter === "active") {
+return todo.completed === false;
+}
+todo.completed = false　なら　return [true]; になる。
+つまり、この[Todoは残す]
+todo.completed = true なら　return [false];　になる。
+つまり、この[Todoは除外する]
 
-・filter が ["active"]
-return todo.completed === false;　になるので、[未完了Todoを表示]。
-・filter が ["completed"]
-return todo.completed === true;　　になるので、[完了Todoを表示]。
-・filter が [all]
-return true; になるので[全部表示]。
+・filter が ["completed"]なら
+if (filter === "completed") {
+return todo.completed === true;
+}
+今度は逆になる。[完了だけ残ります]。
 
-💠 === は「値を返す」のではなく、「[比べた結果]（true / false）を返す」。
+filterが[all]なら
+return true; になる。
+[このTodoは残してください（表示してください）]という意味
+
+💠filter()のルール
+return true;　[配列に残す（表示する）]
+return false; [配列から除外する（表示しない）]
 
 ✅③ ボタンを追加
 App.jsxの<TodoForm>の下に追加
