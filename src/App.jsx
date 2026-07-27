@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import "./App.css";
 import Header from "./components/Header";
 import TodoList from "./components/TodoList";
 import TodoForm from "./components/TodoForm";
@@ -115,12 +116,14 @@ const App = () => {
   };
 
   return (
-    <>
+    <div className="todo-app">
       <Header />
-      <p>未完了：{activeTodos.length}件</p>
+
+      <p className="todo-count">未完了：{activeTodos.length}件</p>
+
       <TodoForm todo={todo} setTodo={setTodo} handleSubmit={handleSubmit} />
 
-      <div>
+      <div className="filter-buttons">
         <button onClick={() => setFilter("all")}>すべて</button>
         <button onClick={() => setFilter("active")}>未完了</button>
         <button onClick={() => setFilter("completed")}>完了済み</button>
@@ -136,7 +139,7 @@ const App = () => {
         setEditingText={setEditingText}
         saveTodo={saveTodo}
       />
-    </>
+    </div>
   );
 };
 

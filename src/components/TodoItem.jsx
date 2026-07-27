@@ -9,7 +9,7 @@ const TodoItem = ({
   saveTodo,
 }) => {
   return (
-    <li className={todo.completed ? "completed" : ""}>
+    <li className={`todo-item ${todo.completed ? "completed" : ""}`}>
       <input
         type="checkbox"
         checked={todo.completed}
@@ -28,9 +28,12 @@ const TodoItem = ({
         <>
           {todo.text}
 
-          <button onClick={() => deleteTodo(todo.id)}>削除</button>
+          <button className="delete-button" onClick={() => deleteTodo(todo.id)}>
+            削除
+          </button>
 
           <button
+            className="edit-button"
             onClick={() => {
               setEditingId(todo.id);
               setEditingText(todo.text);

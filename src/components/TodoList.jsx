@@ -11,7 +11,7 @@ const TodoList = ({
   saveTodo,
 }) => {
   return (
-    <ul>
+    <ul className="todo-list">
       {displayTodos.map((todo) => (
         <TodoItem
           key={todo.id}

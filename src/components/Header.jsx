@@ -1,5 +1,9 @@
 const Header = () => {
-  return <h1>Todo List</h1>;
+  return (
+    <header className="header">
+      <h1>Todo List</h1>
+    </header>
+  );
 };
 
-export default Header; //Headerという部品を他のファイルでも使えるようにする。
+export default Header;
