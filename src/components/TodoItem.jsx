@@ -26,7 +26,7 @@ const TodoItem = ({
         </>
       ) : (
         <>
-          {todo.text}
+          <span className="todo-text"> {todo.text}</span>
 
           <button className="delete-button" onClick={() => deleteTodo(todo.id)}>
             削除

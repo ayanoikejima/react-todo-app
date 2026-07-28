@@ -124,9 +124,26 @@ const App = () => {
       <TodoForm todo={todo} setTodo={setTodo} handleSubmit={handleSubmit} />
 
       <div className="filter-buttons">
-        <button onClick={() => setFilter("all")}>すべて</button>
-        <button onClick={() => setFilter("active")}>未完了</button>
-        <button onClick={() => setFilter("completed")}>完了済み</button>
+        <button
+          className={filter === "all" ? "active" : ""}
+          onClick={() => setFilter("all")}
+        >
+          すべて
+        </button>
+
+        <button
+          className={filter === "active" ? "active" : ""}
+          onClick={() => setFilter("active")}
+        >
+          未完了
+        </button>
+
+        <button
+          className={filter === "completed" ? "active" : ""}
+          onClick={() => setFilter("completed")}
+        >
+          完了済み
+        </button>
       </div>
 
       <TodoList

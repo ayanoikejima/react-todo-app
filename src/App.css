@@ -4,6 +4,7 @@ body {
   font-family: sans-serif;
 }
 
+/* タイトル */
 .header {
   text-align: center;
   margin-bottom: 30px;
@@ -16,15 +17,15 @@ body {
   color: #333;
 }
 
+/* 入力欄 */
+.todo-form {
+  display: flex;
+  gap: 10px;
+}
 @media (max-width: 480px) {
   .todo-form {
     flex-direction: column;
   }
-}
-
-.todo-form {
-  display: flex;
-  gap: 10px;
 }
 
 .todo-input {
@@ -40,12 +41,7 @@ body {
   border-color: #333;
 }
 
-@media (max-width: 480px) {
-  .add-button {
-    width: 120px;
-    margin: 0 auto;
-  }
-}
+/* 追加ボタン */
 .add-button {
   padding: 12px 20px;
   border: none;
@@ -54,17 +50,25 @@ body {
   color: white;
   cursor: pointer;
 }
+@media (max-width: 480px) {
+  .add-button {
+    width: 120px;
+    margin: 0 auto;
+  }
+}
 
 .add-button:hover {
   opacity: 0.8;
 }
 
+/* Todoリスト */
 .todo-list {
   list-style: none;
   padding: 0;
   margin: 20px 0 0;
 }
 
+/* Todoアイテム */
 .todo-item {
   display: flex;
   align-items: center;
@@ -75,9 +79,21 @@ body {
   border-radius: 10px;
 }
 
+.todo-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: #333;
+}
+
 /* Todo本文 */
 .todo-item {
   word-break: break-word;
+}
+
+.todo-text {
+  color: #333;
+  font-size: 16px;
 }
 
 /* 完了済み */
@@ -126,6 +142,7 @@ body {
   color: #555;
 }
 
+/* フィルターボタン */
 .filter-buttons {
   display: flex;
   gap: 10px;
@@ -141,6 +158,11 @@ body {
   background: #eee;
 }
 
-.filter-buttons button:hover {
+.filter-buttons button.active {
+  background-color: #333;
+  color: #fff;
+}
+
+.filter-buttons button:not(.active):hover {
   background: #ddd;
 }
