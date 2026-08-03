@@ -1,7 +1,7 @@
 const Header = () => {
   return (
-    <header className="header">
-      <h1>Todo List</h1>
+    <header className="text-center mb-8">
+      <h1 className="m-0 text-4xl font-bold text-gray-800">Todo List</h1>
     </header>
   );
 };

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import "./App.css";
+// import "./App.css";
 import Header from "./components/Header";
 import TodoList from "./components/TodoList";
 import TodoForm from "./components/TodoForm";
@@ -115,31 +115,72 @@ const App = () => {
     setEditingText("");
   };
 
+  //フィルターボタン
+  const filterButtonBase =
+    "px-4 py-2 rounded-full cursor-pointer transition-colors";
+
   return (
-    <div className="todo-app">
+    <div
+      className="
+    w-full
+    max-w-md
+    my-16
+    mx-auto
+    p-8
+    bg-white
+    rounded-2xl
+    "
+    >
       <Header />
 
-      <p className="todo-count">未完了：{activeTodos.length}件</p>
+      <p
+        className="
+      my-5 text-gray-600
+      "
+      >
+        未完了：{activeTodos.length}件
+      </p>
 
       <TodoForm todo={todo} setTodo={setTodo} handleSubmit={handleSubmit} />
 
-      <div className="filter-buttons">
+      <div className="flex gap-3 mt-5">
         <button
-          className={filter === "all" ? "active" : ""}
+          className={`
+            ${filterButtonBase}
+            ${
+              filter === "all"
+                ? "bg-gray-800 text-white"
+                : "bg-gray-200 text-gray-600 hover:bg-gray-300"
+            }
+          `}
           onClick={() => setFilter("all")}
         >
           すべて
         </button>
 
         <button
-          className={filter === "active" ? "active" : ""}
+          className={`
+            ${filterButtonBase}
+            ${
+              filter === "active"
+                ? "bg-gray-800 text-white"
+                : "bg-gray-200 text-gray-600 hover:bg-gray-300"
+            }
+          `}
           onClick={() => setFilter("active")}
         >
           未完了
         </button>
 
         <button
-          className={filter === "completed" ? "active" : ""}
+          className={`
+            ${filterButtonBase}
+            ${
+              filter === "completed"
+                ? "bg-gray-800 text-white"
+                : "bg-gray-200 text-gray-600 hover:bg-gray-300"
+            }
+          `}
           onClick={() => setFilter("completed")}
         >
           完了済み
